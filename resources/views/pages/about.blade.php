@@ -10,13 +10,13 @@
     $bannerImg = $page->about_banner ? asset('storage/'.$page->about_banner) : $commonBannerUrl;
     $title     = $page->about_title ?: 'Về THT Media';
 @endphp
-<section class="page-hero relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden" aria-label="Banner Giới thiệu">
-    <div class="absolute inset-0 z-0">
-        <img src="{{ $bannerImg }}" alt="{{ $title }}" class="w-full h-full object-cover object-center">
+<section class="page-hero page-hero--group overflow-hidden" aria-label="Banner Giới thiệu">
+    <div class="page-hero__media">
+        <img src="{{ $bannerImg }}" alt="{{ $title }}">
     </div>
     
-    <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center" data-aos="fade-up">
-        <h1 class="page-hero__title text-3xl md:text-4xl lg:text-5xl font-extrabold mb-6 leading-tight tracking-tight">{{ $title }}</h1>
+    <div class="container mx-auto px-4 max-w-7xl relative z-10" data-aos="fade-up">
+        <h1 class="page-hero__title text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">{{ $title }}</h1>
     </div>
     
 </section>

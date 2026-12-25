@@ -28,13 +28,13 @@
 @section('content')
 
 {{-- ── Banner Liên Hệ ─────────────────────────────────────────────────── --}}
-<section class="page-hero relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden" aria-label="Banner Liên Hệ">
-    <div class="absolute inset-0 z-0">
-        <img src="{{ $commonBannerUrl }}" alt="Liên hệ THT Media" class="w-full h-full object-cover object-center">
+<section class="page-hero overflow-hidden" aria-label="Banner Liên Hệ">
+    <div class="page-hero__media">
+        <img src="{{ $commonBannerUrl }}" alt="Liên hệ THT Media">
     </div>
     
-    <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center" data-aos="fade-up">
-        <h1 class="page-hero__title text-3xl md:text-4xl lg:text-5xl font-extrabold mb-6 leading-tight tracking-tight">Liên hệ THT</h1>
+    <div class="container mx-auto px-4 max-w-7xl relative z-10" data-aos="fade-up">
+        <h1 class="page-hero__title text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">Liên hệ THT</h1>
     </div>
 </section>
 
@@ -114,6 +114,8 @@
 
             {{-- Thông tin liên hệ tĩnh (Bên phải) --}}
             <div class="panel-brand w-full lg:w-5/12 p-8 md:p-12 lg:p-16 relative overflow-hidden flex flex-col justify-between">
+                {{-- Ảnh đội ngũ (Cài đặt trang Giới thiệu) chìm dưới nền cam --}}
+                <img src="{{ $page->about_banner ? asset('storage/'.$page->about_banner) : $commonBannerUrl }}" alt="" class="panel-brand__photo" loading="lazy">
                 {{-- Decorative BG --}}
                 <div class="panel-brand__decor--primary absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] pointer-events-none"></div>
                 

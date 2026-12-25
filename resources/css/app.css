@@ -1327,7 +1327,48 @@
     background-size: cover;
     background-position: center;
     display: flex;
-    padding-bottom: 0;
+    min-height: clamp(180px, 22vw, 400px);
+    padding-block: 2rem;
+}
+/* Ảnh nhóm trải hết bề ngang: tiêu đề nằm dưới (điện thoại) hoặc trên đầu người (máy tính), không đè mặt. */
+.page-hero--group {
+    align-items: flex-end;
+    padding-block: 1rem;
+}
+@media (min-width: 1024px) {
+    .page-hero--group {
+        align-items: flex-start;
+        padding-block: 1.5rem;
+    }
+}
+.page-hero__media {
+    position: absolute;
+    inset: 0;
+}
+/* Lớp tối bên trái để chữ trắng đọc được trên ảnh nền sáng. */
+.page-hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        color-mix(in srgb, var(--color-surface-dark) 88%, transparent) 0%,
+        color-mix(in srgb, var(--color-surface-dark) 62%, transparent) 32%,
+        transparent 68%);
+}
+@media (min-width: 1024px) {
+    .page-hero__media::after {
+        background: linear-gradient(90deg,
+            color-mix(in srgb, var(--color-surface-dark) 88%, transparent) 0%,
+            color-mix(in srgb, var(--color-surface-dark) 66%, transparent) 20%,
+            transparent 46%);
+    }
+}
+/* Luật img { height: auto } ở style.css thắng lớp h-full của Tailwind nên phải đặt chiều cao ở đây. */
+.page-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
 }
 .page-hero--minimal {
     height: 180px;

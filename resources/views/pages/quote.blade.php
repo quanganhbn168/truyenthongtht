@@ -6,13 +6,13 @@
 @section('content')
 
 {{-- ── Banner Báo Giá ─────────────────────────────────────────────────── --}}
-<section class="page-hero relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden" aria-label="Banner Báo Giá">
-    <div class="absolute inset-0 z-0">
-        <img src="{{ $commonBannerUrl }}" alt="Báo giá THT Media" class="w-full h-full object-cover object-center">
+<section class="page-hero overflow-hidden" aria-label="Banner Báo Giá">
+    <div class="page-hero__media">
+        <img src="{{ $commonBannerUrl }}" alt="Báo giá THT Media">
     </div>
     
-    <div class="container mx-auto px-4 max-w-5xl relative z-10 text-center" data-aos="fade-up">
-        <h1 class="page-hero__title text-3xl md:text-4xl lg:text-5xl font-extrabold mb-6 leading-tight tracking-tight">{{ $quotePage->quote_title ?: 'Yêu Cầu Báo Giá' }}</h1>
+    <div class="container mx-auto px-4 max-w-7xl relative z-10" data-aos="fade-up">
+        <h1 class="page-hero__title text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">{{ $quotePage->quote_title ?: 'Yêu Cầu Báo Giá' }}</h1>
     </div>
 </section>
 
