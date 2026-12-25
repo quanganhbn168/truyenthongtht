@@ -12,7 +12,7 @@ class GenerateSeoFiles extends Command
 
     public function handle(): int
     {
-        foreach (['seo:robots:generate', 'seo:sitemap:generate'] as $command) {
+        foreach (['seo:robots:generate', 'sitemap:generate'] as $command) {
             if ($this->call($command) !== self::SUCCESS) {
                 return self::FAILURE;
             }
