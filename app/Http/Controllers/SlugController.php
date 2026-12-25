@@ -55,7 +55,8 @@ class SlugController extends Controller
         // 2. Increment view count nếu có cột view_count
         if (method_exists($record, 'increment') &&
             $record->getConnection()->getSchemaBuilder()->hasColumn($record->getTable(), 'view_count')) {
-            $record->increment('view_count');
+            // Lượt xem không phải lần sửa nội dung: giữ nguyên updated_at.
+            $record::withoutTimestamps(fn () => $record->increment('view_count'));
         }
 
         // 3. Xác định morph alias

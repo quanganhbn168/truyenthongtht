@@ -50,7 +50,8 @@ class PostController extends Controller
         // Chỉ tính view một lần per session per bài
         $sessionKey = 'viewed_post_' . $post->id;
         if (! $request->session()->has($sessionKey)) {
-            $post->increment('view_count');
+            // Lượt xem không phải lần sửa bài: giữ nguyên updated_at (sitemap và dateModified đọc cột này).
+            Post::withoutTimestamps(fn () => $post->increment('view_count'));
             $request->session()->put($sessionKey, true);
         }
 
