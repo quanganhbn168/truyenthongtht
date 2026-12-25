@@ -18,6 +18,16 @@
     }
 
     $contactBranches = \App\Models\Branch::withHeadOffice($branches ?? [], $business->main_address);
+
+    $footerColumns = collect($footerMenu?->menuItems)
+        ->filter(fn ($item) => $item->children->isNotEmpty())
+        ->take(2);
+
+    $policyLinks = ['chinh-sach-bao-mat' => 'Chính sách bảo mật', 'dieu-khoan-su-dung' => 'Điều khoản sử dụng'];
+    $policyLinks = array_intersect_key(
+        $policyLinks,
+        \App\Models\Slug::whereIn('slug', array_keys($policyLinks))->pluck('slug', 'slug')->all(),
+    );
 @endphp
 <footer id="site-footer" class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t-4 border-orange-600 relative overflow-hidden" role="contentinfo">
     {{-- Background elements --}}
@@ -68,8 +78,8 @@
             </div>
 
             {{-- Phân phối menu tự động vào Cột 2 & Cột 3 --}}
-            @if($footerMenu && $footerMenu->menuItems->isNotEmpty())
-                @foreach($footerMenu->menuItems->take(2) as $col)
+            @if($footerColumns->isNotEmpty())
+                @foreach($footerColumns as $col)
                 <div class="col-span-1">
                     <h3 class="text-white font-bold text-base uppercase tracking-wider mb-5">{{ $col->title }}</h3>
                     @if($col->children->isNotEmpty())
@@ -86,7 +96,7 @@
                 </div>
                 @endforeach
             @else
-                {{-- Fallback nếu không có Menu trong DB --}}
+                {{-- Menu footer chưa có mục con nào thì dùng danh sách mặc định, không để cột trống --}}
                 <div class="col-span-1">
                     <h3 class="text-white font-bold text-base uppercase tracking-wider mb-5">Về chúng tôi</h3>
                     <ul class="space-y-3">
@@ -140,11 +150,15 @@
         <div class="container mx-auto px-4 max-w-7xl py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
                 <p>© {{ date('Y') }} <span class="text-gray-300 font-semibold">{{ config('app.name') }}</span>. Bảo lưu mọi quyền.</p>
+                {{-- Trang nào đã viết thì mới hiện link, tránh dẫn khách tới trang 404 --}}
+                @if($policyLinks !== [])
                 <div class="flex items-center gap-4">
-                    <a href="/chinh-sach-bao-mat.html" class="hover:text-white transition-colors">Chính sách bảo mật</a>
-                    <span class="w-1 h-1 rounded-full bg-gray-700"></span>
-                    <a href="/dieu-khoan-su-dung.html" class="hover:text-white transition-colors">Điều khoản sử dụng</a>
+                    @foreach($policyLinks as $slug => $label)
+                    @unless($loop->first)<span class="w-1 h-1 rounded-full bg-gray-700"></span>@endunless
+                    <a href="{{ url($slug.'.html') }}" class="hover:text-white transition-colors">{{ $label }}</a>
+                    @endforeach
                 </div>
+                @endif
             </div>
         </div>
     </div>

@@ -145,7 +145,7 @@
                         Khám phá thêm <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                     @if($web->zalo_number)
-                    <a href="{{ $web->zalo_number }}" target="_blank" class="flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors">
+                    <a href="https://zalo.me/{{ preg_replace('/[^0-9]/', '', $web->zalo_number) }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-blue-600 transition-colors">
                         <span class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-lg overflow-hidden shadow-sm">
                             <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo" class="w-6 h-6 object-contain">
                         </span>

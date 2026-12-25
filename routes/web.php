@@ -73,6 +73,22 @@ Route::permanentRedirect('/khoa-hoc-chup-anh--1', '/khoa-hoc-chup-anh.html');
 Route::permanentRedirect('/khoa-hoc-chup-anh-bang-dien-thoai-1.html', '/khoa-hoc-chup-anh-bang-dien-thoai.html');
 Route::permanentRedirect('/khoa-hoc-chup-anh-bang-dien-thoai-1', '/khoa-hoc-chup-anh-bang-dien-thoai.html');
 
+// Địa chỉ của web cũ, còn nằm trong menu và cuối hàng trăm bài viết → bài cùng chủ đề đang có nội dung.
+foreach ([
+    'bao-gia-dich-vu-thiet-ke-va-seo-web' => 'bao-gia-dich-vu-thiet-ke-va-seo-web-chuyen-nghiep-bac-ninh-tht-media',
+    'bao-gia-dich-vu-phong-marketing-thue-ngoai' => 'bao-gia-dich-vu-phong-marketing-thue-ngoai-chuyen-nghiep-bac-ninh',
+    'bao-gia-dich-vu-quay-video-chup-anh' => 'bao-gia-dich-vu-quay-video-chup-anh-bac-ninh-tron-goi',
+    'bao-gia-khoa-hoc-chup-anh' => 'bao-gia-khoa-hoc-chup-anh-bac-ninh-tron-goi-',
+    'bao-gia-dich-vu-quay-video-gioi-thieu-doanh-nghiep-tvc' => 'bao-gia-dich-vu-quay-video-gioi-thieu-doanh-nghiep-tvc-chuyen-nghiep-bac-ninh',
+    'khoa-hoc-chinh-sua-anh-bang-dien-thoai' => 'khoa-hoc-chinh-sua-anh-bang-dien-thoai-bac-ninh-chuyen-nghiep',
+    'khoa-hoc-chup-anh-bang-dien-thoai-58' => 'khoa-hoc-chup-anh-bang-dien-thoai',
+    'khoa-hoc-chup-anh-dep' => 'khoa-hoc-chup-anh-dep-uy-tin-bac-ninh',
+    'khoa-hoc-nhiep-anh-chuyen-nghiep' => 'khoa-hoc-nhiep-anh-chuyen-nghiep-bac-ninh-uy-tin',
+] as $old => $new) {
+    Route::permanentRedirect("/{$old}.html", "/{$new}.html");
+    Route::permanentRedirect("/{$old}", "/{$new}.html");
+}
+
 /*
 |--------------------------------------------------------------------------
 | Catch-all slug route — MUST be last

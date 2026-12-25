@@ -1363,7 +1363,6 @@
             transparent 46%);
     }
 }
-/* Luật img { height: auto } ở style.css thắng lớp h-full của Tailwind nên phải đặt chiều cao ở đây. */
 .page-hero__media img {
     width: 100%;
     height: 100%;
@@ -1671,6 +1670,14 @@
 
 /* ─── Hero ─────────────────────────────────────────────────────────── */
 .hero-swiper { position: relative; }
+/* Ảnh nhỏ hơn màn hình vẫn phải trải hết bề ngang; màn hình lớn thì banner không cao quá một màn hình. */
+.hero-swiper .swiper-slide > img,
+.hero-swiper .swiper-slide > video {
+    width: 100%;
+    max-height: calc(100svh - 110px);
+    object-fit: cover;
+    object-position: 50% 30%;
+}
 
 .hero-overlay {
     position: absolute; inset: 0;

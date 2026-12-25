@@ -204,10 +204,18 @@ body {
     line-height: var(--line-height-body);
 }
 
-img {
-    display: block;
-    height: auto;
-    max-width: 100%;
+/* Hiệu ứng trượt vào và khung trang trí lệch ra ngoài mép không được làm trang vuốt ngang. */
+#main-content {
+    overflow-x: clip;
+}
+
+/* Đặt trong lớp base để h-full, h-56… của Tailwind thắng được; ngoài lớp thì ảnh không bao giờ vừa khung. */
+@layer base {
+    img {
+        display: block;
+        height: auto;
+        max-width: 100%;
+    }
 }
 
 a {
