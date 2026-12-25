@@ -695,7 +695,13 @@
    FOOTER
 ═══════════════════════════════════════════ */
 #site-footer {
-    background: var(--color-surface-dark);
+    /* Lớp tối phủ trên ảnh để chữ đọc được, đậm bên trái nơi có địa chỉ. */
+    background:
+        linear-gradient(90deg,
+            color-mix(in srgb, var(--color-surface-dark) 90%, transparent) 0%,
+            color-mix(in srgb, var(--color-surface-dark) 62%, transparent) 100%),
+        url("../images/footer-bg.webp") 75% 40% / cover no-repeat,
+        var(--color-surface-dark);
     color: var(--color-neutral-300);
     margin-top: 5rem;
 }

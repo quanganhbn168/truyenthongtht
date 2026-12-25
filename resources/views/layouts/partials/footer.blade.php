@@ -17,6 +17,9 @@
             ->values();
     }
 
+    // Số đã có trong danh sách điện thoại thì không ghi lại dưới địa chỉ.
+    $listedPhones = $contactPhones->map(fn ($phone) => preg_replace('/[^0-9]/', '', $phone['number']));
+
     $contactBranches = \App\Models\Branch::withHeadOffice($branches ?? [], $business->main_address);
 
     $footerColumns = collect($footerMenu?->menuItems)
@@ -40,12 +43,9 @@
             
             {{-- Cột 1: Thông tin thương hiệu --}}
             <div class="col-span-1 sm:col-span-2 lg:col-span-1">
-                <a href="{{ url('/') }}" title="{{ config('app.name') }}" class="inline-block mb-6">
-                    @if(file_exists(public_path('images/logo-white.png')))
-                        <img src="{{ asset('images/logo-white.png') }}" alt="{{ config('app.name') }}" class="h-12 w-auto object-contain" loading="lazy">
-                    @else
-                        <span class="text-2xl font-black text-white tracking-tight">{{ config('app.name') }}</span>
-                    @endif
+                {{-- Chưa có logo riêng cho nền tối thì dùng logo chính, đổi sang trắng --}}
+                <a href="{{ url('/') }}" title="{{ $siteName }}" class="inline-block mb-6">
+                    <img src="{{ $web->site_logo_white ? $logoWhiteUrl : $logoUrl }}" alt="{{ $siteName }}" class="h-24 w-auto object-contain {{ $web->site_logo_white ? '' : 'brightness-0 invert' }}" loading="lazy">
                 </a>
                 <p class="text-sm text-gray-400 mb-6 leading-relaxed">
                     {{ config('site.description', 'THT Media - Cung cấp giải pháp truyền thông toàn diện, sáng tạo và chuyên nghiệp cho doanh nghiệp.') }}
@@ -56,7 +56,7 @@
                         <i class="fa-solid fa-location-dot mt-1 text-orange-500 w-4 text-center"></i>
                         <span class="flex-1">
                             {{ $branch->name ?: 'Địa chỉ' }}: {{ $branch->address }}
-                            @if($branch->phone)
+                            @if($branch->phone && ! $listedPhones->contains(preg_replace('/[^0-9]/', '', $branch->phone)))
                                 <br><a class="hover:text-white" href="tel:{{ preg_replace('/[^0-9+]/', '', $branch->phone) }}">{{ $branch->phone }}</a>
                             @endif
                         </span>
@@ -147,8 +147,9 @@
 
     {{-- Bottom bar --}}
     <div class="border-t border-gray-800/80">
-        <div class="container mx-auto px-4 max-w-7xl py-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        {{-- Chừa hai bên và phía dưới cho nút Zalo, gọi điện, về đầu trang --}}
+        <div class="container mx-auto px-24 max-w-7xl py-10">
+            <div class="flex flex-col items-center justify-center gap-4 text-center text-xs text-gray-500">
                 <p>© {{ date('Y') }} <span class="text-gray-300 font-semibold">{{ config('app.name') }}</span>. Bảo lưu mọi quyền.</p>
                 {{-- Trang nào đã viết thì mới hiện link, tránh dẫn khách tới trang 404 --}}
                 @if($policyLinks !== [])
