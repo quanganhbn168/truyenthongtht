@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Slug;
@@ -52,8 +53,10 @@ class SlugController extends Controller
             return redirect()->to($destination, 301);
         }
 
-        // 2. Increment view count nếu có cột view_count
-        if (method_exists($record, 'increment') &&
+        // 2. Increment view count nếu có cột view_count.
+        // Bài viết do PostController đếm, mỗi khách một lần: đếm cả ở đây là thành hai.
+        if (! $record instanceof Post &&
+            method_exists($record, 'increment') &&
             $record->getConnection()->getSchemaBuilder()->hasColumn($record->getTable(), 'view_count')) {
             // Lượt xem không phải lần sửa nội dung: giữ nguyên updated_at.
             $record::withoutTimestamps(fn () => $record->increment('view_count'));

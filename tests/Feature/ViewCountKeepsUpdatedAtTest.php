@@ -40,16 +40,38 @@ class ViewCountKeepsUpdatedAtTest extends TestCase
         $this->assertViewKeepsUpdatedAt(Service::create(['name' => 'Dịch vụ thử', 'slug' => 'dich-vu-thu', 'is_active' => true]));
     }
 
+    /** Cùng một khách mở lại bài thì không đếm thêm; khách khác mở thì đếm. */
+    public function test_each_visitor_counts_once_per_post(): void
+    {
+        $post = Post::create(['title' => 'Bài thử', 'slug' => 'bai-thu', 'is_active' => true]);
+        $session = $this->app['session.store'];
+
+        $this->openPage($post);
+        $this->assertSame(1, (int) $post->refresh()->view_count);
+
+        $this->openPage($post);
+        $this->assertSame(1, (int) $post->refresh()->view_count);
+
+        $session->flush();
+        $this->openPage($post);
+        $this->assertSame(2, (int) $post->refresh()->view_count);
+    }
+
+    private function openPage(Post|Service $record): void
+    {
+        $request = Request::create('/'.$record->slug.'.html');
+        $request->setLaravelSession($this->app['session.store']);
+        $this->app->make(SlugController::class)->show($record->slug.'.html', $request);
+    }
+
     private function assertViewKeepsUpdatedAt(Post|Service $record): void
     {
         $record->newQuery()->whereKey($record->getKey())->toBase()->update(['updated_at' => '2026-03-10 11:34:16']);
 
-        $request = Request::create('/'.$record->slug.'.html');
-        $request->setLaravelSession($this->app['session.store']);
-        $this->app->make(SlugController::class)->show($record->slug.'.html', $request);
+        $this->openPage($record);
 
         $record->refresh();
-        $this->assertGreaterThan(0, $record->view_count);
+        $this->assertSame(1, (int) $record->view_count);
         $this->assertSame('2026-03-10 11:34:16', $record->getRawOriginal('updated_at'));
     }
 }
