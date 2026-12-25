@@ -17,7 +17,7 @@
             ->values();
     }
 
-    $contactBranches = collect($branches ?? []);
+    $contactBranches = \App\Models\Branch::withHeadOffice($branches ?? [], $business->main_address);
 @endphp
 <footer id="site-footer" class="bg-gray-900 text-gray-300 pt-16 pb-8 border-t-4 border-orange-600 relative overflow-hidden" role="contentinfo">
     {{-- Background elements --}}
@@ -41,7 +41,6 @@
                     {{ config('site.description', 'THT Media - Cung cấp giải pháp truyền thông toàn diện, sáng tạo và chuyên nghiệp cho doanh nghiệp.') }}
                 </p>
                 <div class="space-y-3 text-sm">
-                    @if($contactBranches->isNotEmpty())
                     @foreach($contactBranches as $branch)
                     <p class="flex items-start gap-3">
                         <i class="fa-solid fa-location-dot mt-1 text-orange-500 w-4 text-center"></i>
@@ -53,12 +52,6 @@
                         </span>
                     </p>
                     @endforeach
-                    @elseif($business->main_address)
-                    <p class="flex items-start gap-3">
-                        <i class="fa-solid fa-location-dot mt-1 text-orange-500 w-4 text-center"></i>
-                        <span class="flex-1">{{ $business->main_address }}</span>
-                    </p>
-                    @endif
                     @foreach($contactPhones as $phone)
                     <p class="flex items-center gap-3">
                         <i class="fa-solid fa-phone text-orange-500 w-4 text-center"></i>

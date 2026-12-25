@@ -19,7 +19,7 @@
             ->values();
     }
 
-    $contactBranches = collect($branches ?? []);
+    $contactBranches = \App\Models\Branch::withHeadOffice($branches ?? [], $business->main_address);
 @endphp
 
 @section('title', 'Liên hệ - ' . config('app.name'))
@@ -121,7 +121,6 @@
                     <h3 class="text-2xl font-bold mb-8">Thông tin liên hệ</h3>
                     
                     <div class="space-y-8">
-                        @if($contactBranches->isNotEmpty())
                             @foreach($contactBranches as $branch)
                         <div class="flex items-start gap-4">
                             <div class="panel-brand__icon contact-icon--brand w-12 h-12 rounded-full border flex items-center justify-center text-lg shrink-0">
@@ -136,17 +135,6 @@
                             </div>
                         </div>
                             @endforeach
-                        @elseif($business->main_address)
-                        <div class="flex items-start gap-4">
-                            <div class="panel-brand__icon contact-icon--brand w-12 h-12 rounded-full border flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold mb-1">Trụ sở chính</h4>
-                                <p class="panel-brand__copy text-sm leading-relaxed">{{ $business->main_address }}</p>
-                            </div>
-                        </div>
-                        @endif
 
                         @if($contactPhones->isNotEmpty())
                         <div class="flex items-start gap-4">

@@ -1931,6 +1931,15 @@
         min-height: 70px;
     }
 
+    /* Khung đầu trang cao tự động nên logo phải có chiều cao riêng, không thì bung theo cỡ ảnh gốc. */
+    .header-logo {
+        height: 70px;
+    }
+
+    #site-chrome.is-scrolled .header-logo {
+        height: 64px;
+    }
+
     #main-nav {
         min-width: 0;
     }
