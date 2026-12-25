@@ -28,7 +28,8 @@ class SlugController extends Controller
         // 1. Resolve slug → Eloquent model
         $record = Slug::resolve($slug);
 
-        if (! $record || (property_exists($record, 'is_active') && ! $record->is_active)) {
+        // Cột của Eloquent không phải thuộc tính của lớp nên property_exists() luôn sai ở đây.
+        if (! $record || (array_key_exists('is_active', $record->getAttributes()) && ! $record->is_active)) {
             abort(404);
         }
 

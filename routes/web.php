@@ -87,6 +87,9 @@ foreach ([
 ] as $old => $new) {
     Route::permanentRedirect("/{$old}.html", "/{$new}.html");
     Route::permanentRedirect("/{$old}", "/{$new}.html");
+    // Bản nhập trùng, không có nội dung, đã ẩn khỏi danh sách.
+    Route::permanentRedirect("/{$old}-1.html", "/{$new}.html");
+    Route::permanentRedirect("/{$old}-1", "/{$new}.html");
 }
 
 /*
